@@ -1,11 +1,11 @@
 .hero-gradient {
-    background: #FF5700;
+    background: linear-gradient(135deg, #D94300 0%, #FF5700 48%, #B83200 100%);
     position: relative;
     overflow: hidden;
 }
 
 .neural-pattern {
-    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0);
+    background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.14) 1px, transparent 0);
     background-size: 40px 40px;
 }
 
@@ -13,33 +13,32 @@
     background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 87, 0, 0.1);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .glass-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 25px 50px -12px rgba(255, 87, 0, 0.25);
-    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-6px);
+    box-shadow: 0 25px 50px -12px rgba(255, 87, 0, 0.22);
+    background: rgba(255, 255, 255, 0.92);
     border-color: rgba(255, 87, 0, 0.4);
 }
 
 .angular-divider-bottom {
-    clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0% 100%);
 }
 
 .angular-divider-top {
-    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0% 100%);
+    clip-path: polygon(0 10%, 100% 0, 100% 100%, 0% 100%);
 }
 
 @media (max-width: 767px) {
     .angular-divider-bottom {
-        clip-path: polygon(0 0, 100% 0, 100% 93%, 0% 100%);
+        clip-path: polygon(0 0, 100% 0, 100% 94%, 0% 100%);
     }
     .angular-divider-top {
         clip-path: polygon(0 4%, 100% 0, 100% 100%, 0% 100%);
     }
 }
-
 
 /* Marquee Animation */
 @keyframes marquee {
@@ -58,12 +57,12 @@
     flex-direction: row;
     flex-wrap: nowrap;
     width: max-content;
-    animation: marquee 40s linear infinite;
+    animation: marquee 38s linear infinite;
 }
 
 @media (max-width: 767px) {
     .marquee-content {
-        animation-duration: 20s;
+        animation-duration: 22s;
     }
 }
 
@@ -71,40 +70,47 @@
     animation-play-state: paused;
 }
 
-
-/* Depth and Glossy Effects */
+/* Depth and Subtle Hover Effects */
 .depth-1 {
-    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1), 0 1px 1px rgba(0,0,0,0.05);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.05);
 }
 
-.neon-glow-primary {
-    filter: drop-shadow(0 0 8px rgba(255, 87, 0, 0.4));
+.card-lift {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Secondary is now Black - Removing glow or making it dark */
-.neon-glow-secondary {
-    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.5));
+.card-lift:hover {
+    transform: translateY(-8px);
 }
 
 @keyframes pulse-slow {
-    0%, 100% { transform: scale(1); opacity: 0.2; }
-    50% { transform: scale(1.05); opacity: 0.3; }
-}
-
-@keyframes rotateY30 {
-    0% { transform: rotateY(-15deg); }
-    50% { transform: rotateY(15deg); }
-    100% { transform: rotateY(-15deg); }
-}
-
-.animate-3d-rotate {
-    animation: rotateY30 10s ease-in-out infinite;
-    transform-style: preserve-3d;
+    0%, 100% { transform: scale(1); opacity: 0.12; }
+    50% { transform: scale(1.04); opacity: 0.2; }
 }
 
 .animate-pulse-slow {
     animation: pulse-slow 6s ease-in-out infinite;
 }
 
+/* Accessible focus ring */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #FF5700;
+    outline-offset: 3px;
+}
 
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 
+    .marquee-content {
+        animation: none !important;
+    }
+}

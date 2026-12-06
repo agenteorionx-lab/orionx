@@ -4,7 +4,8 @@
   "description": "",
   "main": "script.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:css": "tailwindcss -i ./input.css -o ./compiled-tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./input.css -o ./compiled-tailwind.css --watch"
   },
   "repository": {
     "type": "git",

@@ -2,8 +2,12 @@
 module.exports = {
   darkMode: "class",
   content: [
-    "./**/*.html",
-    "./**/*.js"
+    "./index.html",
+    "./agentes-autonomos.html",
+    "./engenharia-de-conversao.html",
+    "./plataformas-escalaveis.html",
+    "./legal/**/*.html",
+    "./script.js"
   ],
   theme: {
     extend: {

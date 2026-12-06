@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /clinicas/
+Disallow: /land_page/
+Disallow: /layout_teste.html
+Disallow: /landpage_desktop.html
+Disallow: /apresentacao_orionx.html
+Disallow: /apresentacao_orionx.md
+Disallow: /apresentacao_orionx.pdf
+
+Sitemap: https://orionxbrasil.com/sitemap.xml
